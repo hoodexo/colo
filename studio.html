@@ -41,8 +41,101 @@
      ═══════════════════════════════════════════════════════ -->
 
 <div id="sce-app">
-  <!-- ... كل محتوى المحرك هنا ... -->
-</div>
+  <div class="sce-top">
+    <div class="sce-brand">🎨 محرك التلوين الذكي<small>Professional Smart Coloring Engine</small></div>
+    <button id="btnUpload">📁 رفع صورة</button>
+    <button id="btnSample">🖼️ تجريبي</button>
+    <button id="btnUndo" disabled>↶ تراجع</button>
+    <button id="btnRedo" disabled>↷ إعادة</button>
+    <button id="btnPng">⬇ PNG</button>
+    <button id="btnSvg">⬇ SVG</button>
+    <button id="btnSave">💾 حفظ</button>
+    <button id="btnOpen">📂 فتح</button>
+    <button id="btnTests">🧪 اختبارات</button>
+    <button id="btnPanel" style="display:none">⚙️</button>
+  </div>
+
+  <div class="sce-main">
+    <div class="sce-tools">
+      <button class="tool active" data-tool="fill" title="تعبئة ذكية"><span class="ic">🪣</span>تعبئة</button>
+      <button class="tool" data-tool="smartbrush" title="فرشاة مقيدة بالحدود"><span class="ic">🖌️</span>ذكية</button>
+      <button class="tool" data-tool="brush" title="فرشاة حرة"><span class="ic">✏️</span>حرة</button>
+      <button class="tool" data-tool="eraser" title="ممحاة"><span class="ic">🧽</span>ممحاة</button>
+      <button class="tool" data-tool="picker" title="قطارة الألوان"><span class="ic">💧</span>قطارة</button>
+      <button class="tool" data-tool="select" title="تحديد منطقة"><span class="ic">🔲</span>تحديد</button>
+      <button class="tool" data-tool="pan" title="تحريك مساحة العمل"><span class="ic">✋</span>تحريك</button>
+      <hr>
+      <button id="zoomIn" title="تكبير">➕</button>
+      <button id="zoomOut" title="تصغير">➖</button>
+      <button id="fitBtn" title="ملاءمة الشاشة">⛶</button>
+      <button id="rotCW" title="تدوير 90°">↻</button>
+      <button id="flipH" title="قلب أفقي">⇄</button>
+    </div>
+
+    <div class="sce-workspace" id="sce-workspace">
+      <div id="sce-stage">
+        <canvas id="cvBg"></canvas>
+        <canvas id="cvFill"></canvas>
+        <canvas id="cvBrush"></canvas>
+        <canvas id="cvOutline"></canvas>
+        <canvas id="cvSel"></canvas>
+      </div>
+      <div id="sce-drop">
+        <div class="big">🖼️</div>
+        <div>ارفع صورة تلوين (SVG / PNG / JPG / WebP)<br>أو اسحبها وأفلتها هنا</div>
+      </div>
+      <div id="sce-toast"></div>
+    </div>
+
+    <div class="sce-panel" id="sce-panel">
+      <section>
+        <h4>لوحة الألوان</h4>
+        <div class="row">
+          <input type="color" id="c1" value="#e53935" title="اللون الأساسي">
+          <input type="color" id="c2" value="#1e88e5" title="اللون الثاني (للتدرج)">
+          <input type="text" id="hex1" value="#e53935" class="grow" maxlength="7">
+        </div>
+        <div class="row">
+          <label>الشفافية</label>
+          <input type="range" id="alphaR" class="grow" min="0" max="100" value="100">
+          <span class="val" id="alphaV">100%</span>
+        </div>
+        <div class="row">
+          <label>النمط</label>
+          <select id="colorMode" class="grow">
+            <option value="solid">لون صلب</option>
+            <option value="linear">تدرج خطي</option>
+            <option value="radial">تدرج شعاعي</option>
+            <option value="pattern">نقش</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>النقش</label>
+          <select id="patternSel" class="grow">
+            <option value="dots">نقاط</option>
+            <option value="stripes">خطوط</option>
+            <option value="grid">شبكة</option>
+          </select>
+        </div>
+        <div class="swatches" id="palette"></div>
+        <div class="swatches" id="recent"></div>
+      </section>
+
+      <section>
+        <h4>الفرشاة</h4>
+        <div class="row">
+          <label>الحجم</label>
+          <input type="range" id="brushSize" class="grow" min="1" max="240" value="28">
+          <span class="val" id="brushSizeV">28</span>
+        </div>
+        <div class="row">
+          <label>الصلابة</label>
+          <input type="range" id="hardness" class="grow" min="0" max="100" value="75">
+          <span class="val" id="hardnessV">75%</span>
+        </div>
+        <div class="row">
+          <button id="clearBrushLayer" style="flex:1">🧹 مسح طبقة الفرشاة</button>
+        </div>
 
 <script src="assets/coloring-config.js"></script>
 <script src="assets/sce-engine.js"></script>
