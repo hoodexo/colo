@@ -1,8 +1,4 @@
-<script>
-/* ==========================================================================
-   PROFESSIONAL SMART COLORING ENGINE
-   Single-file, no backend, no build step, Blogger safe.
-   ========================================================================== */
+
 (function(){
 'use strict';
 
