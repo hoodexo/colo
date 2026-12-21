@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>🎨 استوديو التلوين</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/sce-engine.css">
   <style>
-    body { margin: 0; background: #0f1420; }
+    /* أنماط شريط العلوي الخاص بصفحة الاستوديو */
+    html, body { margin: 0; padding: 0; background: #0f1420; }
     #studio-topbar {
       display: flex; align-items: center; gap: 12px;
       padding: 8px 16px; background: #161d2c; color: #e6edf7;
@@ -16,30 +18,33 @@
     #studio-back {
       color: #4f8cff; text-decoration: none; font-size: 13.5px; font-weight: 600;
       background: #1e2738; border: 1px solid #2a3548; border-radius: 9px;
-      padding: 5px 12px;
+      padding: 5px 12px; transition: .15s;
     }
     #studio-back:hover { background: #28344a; }
     #studio-title { font-size: 15px; font-weight: 700; margin: 0; }
     #sce-app {
       height: calc(100vh - 90px);
-      max-height: none; min-height: 480px;
-      border-radius: 0; border: none;
+      max-height: none;
+      min-height: 480px;
+      border-radius: 0;
+      border: none;
+      border-top: 1px solid #2a3548;
     }
   </style>
 </head>
 <body>
 
+<!-- ═══════════════════════════════════════════════════════════
+     شريط علوي خاص بصفحة الاستوديو
+     ═══════════════════════════════════════════════════════════ -->
 <div id="studio-topbar">
   <a id="studio-back" href="index.html">← المعرض</a>
   <h1 id="studio-title">استوديو التلوين</h1>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════
-     الصق هنا محتوى <body> من ملف المحرك:
-     من <div id="sce-app"> حتى نهاية </div>
-     بما فيه: #sce-tests، #sce-file، #sce-proj
-     ═══════════════════════════════════════════════════════ -->
-
+<!-- ═══════════════════════════════════════════════════════════
+     ⚠️⚠️⚠️  محتوى المحرك — لا تحذف أي عنصر من هذا القسم  ⚠️⚠️⚠️
+     ═══════════════════════════════════════════════════════════ -->
 <div id="sce-app">
   <div class="sce-top">
     <div class="sce-brand">🎨 محرك التلوين الذكي<small>Professional Smart Coloring Engine</small></div>
@@ -136,6 +141,74 @@
         <div class="row">
           <button id="clearBrushLayer" style="flex:1">🧹 مسح طبقة الفرشاة</button>
         </div>
+      </section>
+
+      <section>
+        <h4>تحليل الصورة</h4>
+        <div class="row">
+          <label>حساسية الخطوط</label>
+          <input type="range" id="edgeT" class="grow" min="40" max="220" value="128">
+          <span class="val" id="edgeTV">128</span>
+        </div>
+        <div class="row">
+          <label>توسيع الحدود</label>
+          <input type="range" id="edgeG" class="grow" min="0" max="3" value="1">
+          <span class="val" id="edgeGV">1</span>
+        </div>
+        <div class="row">
+          <label>أصغر منطقة</label>
+          <input type="range" id="minA" class="grow" min="1" max="200" value="8">
+          <span class="val" id="minAV">8</span>
+        </div>
+        <div class="row">
+          <label>نمط التعبئة</label>
+          <select id="fillMode" class="grow">
+            <option value="region">تعبئة المناطق الذكية</option>
+            <option value="tolerance">تعبئة بالتفاوت (Flood Fill)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>التفاوت</label>
+          <input type="range" id="tolR" class="grow" min="0" max="120" value="32">
+          <span class="val" id="tolV">32</span>
+        </div>
+        <div class="row"><button id="reanalyze" style="flex:1">🔄 إعادة التحليل</button></div>
+      </section>
+
+      <section>
+        <h4>المنطقة المحددة</h4>
+        <div class="row"><button id="btnClearRegion" style="flex:1">🧽 مسح لون المنطقة</button></div>
+        <div class="row"><button id="btnClearAll" style="flex:1">💣 مسح كل التلوين</button></div>
+      </section>
+
+      <section>
+        <h4>الطبقات</h4>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyBg" checked> الخلفية</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyFill" checked> ألوان التعبئة</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyBrush" checked> الفرشاة</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyOut" checked> الخطوط الأصلية</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyOrig"> الصورة الأصلية</label></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="sce-status">
+    <span>الأداة: <b id="stTool">تعبئة</b></span>
+    <span>المناطق: <b id="stRegions">0</b></span>
+    <span>المناطق المفتوحة: <b id="stOpen">0</b></span>
+    <span>التكبير: <b id="stZoom">100%</b></span>
+    <span>الحجم: <b id="stSize">—</b></span>
+    <span style="margin-inline-start:auto" id="stMsg"></span>
+  </div>
+
+  <div id="sce-tests"><div class="sce-tests-box"><h3>🧪 نتائج الاختبارات الآلية</h3><div id="sce-test-list"></div><button id="sce-test-close" style="margin-top:12px;width:100%">إغلاق</button></div></div>
+
+  <input type="file" id="sce-file" accept="image/*,.svg" style="display:none">
+  <input type="file" id="sce-proj" accept=".json,application/json" style="display:none">
+</div>
+<!-- ═══════════════════════════════════════════════════════════
+     نهاية محتوى المحرك
+     ═══════════════════════════════════════════════════════════ -->
 
 <script src="assets/coloring-config.js"></script>
 <script src="assets/sce-engine.js"></script>
