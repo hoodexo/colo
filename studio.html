@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>🎨 استوديو التلوين</title>
+  <link rel="stylesheet" href="assets/sce-engine.css">
+  <style>
+    body { margin: 0; background: #0f1420; }
+    #studio-topbar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 16px; background: #161d2c; color: #e6edf7;
+      border-bottom: 1px solid #2a3548;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    #studio-back {
+      color: #4f8cff; text-decoration: none; font-size: 13.5px; font-weight: 600;
+      background: #1e2738; border: 1px solid #2a3548; border-radius: 9px;
+      padding: 5px 12px;
+    }
+    #studio-back:hover { background: #28344a; }
+    #studio-title { font-size: 15px; font-weight: 700; margin: 0; }
+    #sce-app {
+      height: calc(100vh - 90px);
+      max-height: none; min-height: 480px;
+      border-radius: 0; border: none;
+    }
+  </style>
+</head>
+<body>
+
+<div id="studio-topbar">
+  <a id="studio-back" href="index.html">← المعرض</a>
+  <h1 id="studio-title">استوديو التلوين</h1>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     الصق هنا محتوى <body> من ملف المحرك:
+     من <div id="sce-app"> حتى نهاية </div>
+     بما فيه: #sce-tests، #sce-file، #sce-proj
+     ═══════════════════════════════════════════════════════ -->
+
+<div id="sce-app">
+  <!-- ... كل محتوى المحرك هنا ... -->
+</div>
+
+<script src="assets/coloring-config.js"></script>
+<script src="assets/sce-engine.js"></script>
+<script src="assets/studio-bridge.js"></script>
+
+</body>
+</html>

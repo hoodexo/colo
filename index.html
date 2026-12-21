@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>🎨 استوديو التلوين الاحترافي — المعرض</title>
+  <link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body style="margin:0;background:#0a0e16;padding:16px;">
+
+<div id="pg-gallery">
+  <div class="pg-head">
+    <div class="pg-brand">🎨 استوديو التلوين الاحترافي
+      <small>Coloring Studio — مكتبة مركزية</small>
+    </div>
+    <input id="pg-search" class="pg-search" type="search" placeholder="🔍 ابحث عن رسمة...">
+    <select id="pg-sort" class="pg-select">
+      <option value="default">ترتيب افتراضي</option>
+      <option value="title">حسب الاسم</option>
+      <option value="group">حسب المجموعة</option>
+    </select>
+    <button id="pg-refresh" class="pg-btn">🔄 تحديث</button>
+  </div>
+
+  <div id="pg-chips" class="pg-chips"></div>
+  <div id="pg-grid" class="pg-grid"></div>
+  <div class="pg-foot" id="pg-stat"></div>
+</div>
+
+<script src="assets/coloring-config.js"></script>
+<script src="assets/library.js"></script>
+<script src="assets/gallery.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+#pg-gallery {
+  --pg-bg: #0f1420; --pg-bg2: #161d2c; --pg-bg3: #1e2738; --pg-line: #2a3548;
+  --pg-txt: #e6edf7; --pg-mut: #93a1b8; --pg-acc: #4f8cff;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--pg-bg); color: var(--pg-txt);
+  border-radius: 16px; padding: 16px; direction: rtl;
+  border: 1px solid var(--pg-line);
+  min-height: 80vh;
+}
+#pg-gallery * { box-sizing: border-box; }
+#pg-gallery .pg-head {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  padding-bottom: 12px; border-bottom: 1px solid var(--pg-line); margin-bottom: 12px;
+}
+#pg-gallery .pg-brand { font-weight: 700; font-size: 18px; margin-inline-end: auto; }
+#pg-gallery .pg-brand small { color: var(--pg-mut); font-weight: 400; font-size: 11px; display: block; }
+#pg-gallery .pg-search {
+  flex: 1 1 220px; max-width: 380px;
+  background: var(--pg-bg3); border: 1px solid var(--pg-line);
+  border-radius: 10px; padding: 6px 10px; color: var(--pg-txt);
+  font-family: inherit; font-size: 13px;
+}
+#pg-gallery .pg-btn {
+  background: var(--pg-bg3); color: var(--pg-txt); border: 1px solid var(--pg-line);
+  border-radius: 10px; padding: 7px 12px; cursor: pointer; font-family: inherit;
+  font-size: 13px; transition: .15s;
+}
+#pg-gallery .pg-btn:hover { background: #28344a; border-color: #3b4a66; }
+#pg-gallery .pg-select {
+  background: var(--pg-bg3); border: 1px solid var(--pg-line);
+  border-radius: 10px; padding: 6px 10px; color: var(--pg-txt);
+  font-family: inherit; font-size: 13px;
+}
+#pg-gallery .pg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#pg-gallery .pg-chip {
+  background: var(--pg-bg3); color: var(--pg-txt); border: 1px solid var(--pg-line);
+  border-radius: 20px; padding: 5px 12px; cursor: pointer; font-family: inherit;
+  font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; transition: .15s;
+}
+#pg-gallery .pg-chip:hover { border-color: #3b4a66; }
+#pg-gallery .pg-chip.active { background: var(--pg-acc); border-color: var(--pg-acc); color: #fff; }
+#pg-gallery .pg-count {
+  background: rgba(255,255,255,.12); border-radius: 10px; padding: 0 7px;
+  font-size: 11px; font-weight: 600;
+}
+#pg-gallery .pg-chip.active .pg-count { background: rgba(255,255,255,.25); }
+#pg-gallery .pg-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+#pg-gallery .pg-card {
+  background: var(--pg-bg2); border: 1px solid var(--pg-line); border-radius: 14px;
+  overflow: hidden; display: flex; flex-direction: column; transition: .2s;
+}
+#pg-gallery .pg-card:hover { border-color: var(--pg-acc); transform: translateY(-2px); }
+#pg-gallery .pg-thumb {
+  aspect-ratio: 1; background: #fff; display: flex; align-items: center; justify-content: center;
+  padding: 10px; overflow: hidden;
+}
+#pg-gallery .pg-thumb img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain; display: block;
+}
+#pg-gallery .pg-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+#pg-gallery .pg-title {
+  font-size: 13.5px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#pg-gallery .pg-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+#pg-gallery .pg-badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 12px; color: #fff;
+  font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+}
+#pg-gallery .pg-start {
+  background: var(--pg-acc); border: none; color: #fff; border-radius: 9px;
+  padding: 7px 10px; cursor: pointer; font-family: inherit; font-size: 13px;
+  font-weight: 600; transition: .15s;
+}
+#pg-gallery .pg-start:hover { background: #3b78e8; }
+#pg-gallery .pg-info {
+  grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--pg-mut);
+  font-size: 14px; background: var(--pg-bg2); border: 1px dashed var(--pg-line);
+  border-radius: 12px;
+}
+#pg-gallery .pg-err { color: #ffb3b3; border-color: #ef4444; }
+#pg-gallery .pg-foot { margin-top: 12px; color: var(--pg-mut); font-size: 12px; text-align: center; }
