@@ -1,34 +1,35 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>استوديو التلوين الاحترافي | رسومات تلوين SVG مجانية أونلاين</title>
-  <meta name="description" content="منصة تلوين احترافية مجانية تعمل في المتصفح. اختر مجموعة رسومات SVG (حيوانات، سيارات، ديناصورات، زهور...) ولوّنها بأدوات ذكية ثم نزّلها بصيغة PNG.">
+  <meta name="format-detection" content="telephone=no">
+  <title>Coloring Studio — Free SVG Coloring Pages Online</title>
+  <meta name="description" content="Free online coloring pages. Pick a collection of SVG drawings (animals, cars, dinosaurs, flowers…), open a page, and color it with smart tools. Export as PNG. No sign-up.">
   <link rel="canonical" href="https://hoodexo.github.io/colo/">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#f6f8fc">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="استوديو التلوين الاحترافي">
-  <meta property="og:title" content="استوديو التلوين الاحترافي | رسومات تلوين SVG مجانية أونلاين">
-  <meta property="og:description" content="اختر مجموعة رسومات SVG وابدأ التلوين مباشرة في متصفحك. أدوات ذكية، بدون تسجيل، مجاني.">
+  <meta property="og:site_name" content="Coloring Studio">
+  <meta property="og:title" content="Coloring Studio — Free SVG Coloring Pages Online">
+  <meta property="og:description" content="Pick a collection of SVG drawings and start coloring in your browser. Smart tools, no sign-up, free.">
   <meta property="og:url" content="https://hoodexo.github.io/colo/">
-  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="استوديو التلوين الاحترافي">
-  <meta name="twitter:description" content="رسومات تلوين SVG مجانية — لوّنها في متصفحك ونزّلها PNG.">
+  <meta name="twitter:title" content="Coloring Studio">
+  <meta name="twitter:description" content="Free SVG coloring pages — color them in your browser and export PNG.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/ui.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "استوديو التلوين الاحترافي",
+    "name": "Coloring Studio",
     "url": "https://hoodexo.github.io/colo/",
-    "inLanguage": "ar",
+    "inLanguage": "en",
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://hoodexo.github.io/colo/?q={search_term_string}",
@@ -43,42 +44,49 @@
   <div class="wrap header-inner">
     <a class="brand" href="./">
       <span class="logo">🎨</span>
-      <span>استوديو التلوين<small>Coloring Studio</small></span>
+      <span>Coloring Studio<small>Free SVG coloring pages</small></span>
     </a>
-    <nav class="nav" aria-label="التنقل الرئيسي">
-      <a class="active" href="./">المجموعات</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="./">Collections</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <h1>لوّن رسوماتك مباشرة في المتصفح</h1>
-    <p>مجموعات رسومات SVG مجانية — اختر مجموعة، افتح رسمة، وابدأ التلوين بأدوات ذكية. بدون تسجيل وبدون تحميل.</p>
+    <h1>Color beautiful drawings right in your browser</h1>
+    <p>Free SVG coloring collections — pick a group, open a drawing, and start coloring with smart tools. No sign-up, no download.</p>
     <form class="searchbox" role="search" onsubmit="return false">
       <span class="ico">🔍</span>
-      <input id="search" type="search" placeholder="ابحث عن رسمة أو مجموعة..." aria-label="بحث">
+      <input id="search" type="search" placeholder="Search drawings or collections..." aria-label="Search">
     </form>
   </section>
+
+  <!-- Ad: top banner -->
+  <div data-ad-slot="top-banner"></div>
 
   <section id="groups-view" aria-live="polite"></section>
   <section id="results-view" hidden aria-live="polite"></section>
 
-  <div id="stat" style="text-align:center;color:#64748b;font-size:12.5px;margin:8px 0 30px"></div>
+  <div id="stat" style="text-align:center;color:#64748b;font-size:12.5px;margin:8px 0 20px"></div>
+
+  <!-- Ad: bottom banner -->
+  <div data-ad-slot="bottom-banner"></div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>© استوديو التلوين الاحترافي — جميع الرسومات مجانية للاستخدام الشخصي.</span>
-    <span>يعمل بالكامل في متصفحك</span>
+    <span>© Coloring Studio — all drawings are free for personal use.</span>
+    <span>Runs entirely in your browser</span>
   </div>
 </footer>
 
 <noscript>
-  <div class="wrap" style="padding:20px;color:#64748b">يحتاج هذا الموقع إلى تفعيل JavaScript لعرض الرسومات.</div>
+  <div class="wrap" style="padding:20px;color:#64748b">This site requires JavaScript to display the drawings.</div>
 </noscript>
 
 <script src="assets/coloring-config.js"></script>
+<script src="assets/ads.js"></script>
 <script src="assets/library.js"></script>
 <script src="assets/gallery.js"></script>
 </body>
