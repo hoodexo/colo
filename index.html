@@ -3,33 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>🎨 استوديو التلوين الاحترافي — المعرض</title>
-  <link rel="stylesheet" href="assets/gallery.css">
+  <title>استوديو التلوين الاحترافي | رسومات تلوين SVG مجانية أونلاين</title>
+  <meta name="description" content="منصة تلوين احترافية مجانية تعمل في المتصفح. اختر مجموعة رسومات SVG (حيوانات، سيارات، ديناصورات، زهور...) ولوّنها بأدوات ذكية ثم نزّلها بصيغة PNG.">
+  <link rel="canonical" href="https://hoodexo.github.io/colo/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="استوديو التلوين الاحترافي">
+  <meta property="og:title" content="استوديو التلوين الاحترافي | رسومات تلوين SVG مجانية أونلاين">
+  <meta property="og:description" content="اختر مجموعة رسومات SVG وابدأ التلوين مباشرة في متصفحك. أدوات ذكية، بدون تسجيل، مجاني.">
+  <meta property="og:url" content="https://hoodexo.github.io/colo/">
+  <meta property="og:locale" content="ar_AR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="استوديو التلوين الاحترافي">
+  <meta name="twitter:description" content="رسومات تلوين SVG مجانية — لوّنها في متصفحك ونزّلها PNG.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/ui.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "استوديو التلوين الاحترافي",
+    "url": "https://hoodexo.github.io/colo/",
+    "inLanguage": "ar",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://hoodexo.github.io/colo/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 </head>
-<body style="margin:0;background:#0a0e16;padding:16px;">
+<body>
 
-<div id="pg-gallery">
-  <div class="pg-head">
-    <div class="pg-brand">🎨 استوديو التلوين الاحترافي
-      <small>Coloring Studio — مكتبة مركزية</small>
-    </div>
-    <input id="pg-search" class="pg-search" type="search" placeholder="🔍 ابحث عن رسمة...">
-    <select id="pg-sort" class="pg-select">
-      <option value="default">ترتيب افتراضي</option>
-      <option value="title">حسب الاسم</option>
-      <option value="group">حسب المجموعة</option>
-    </select>
-    <button id="pg-refresh" class="pg-btn">🔄 تحديث</button>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="logo">🎨</span>
+      <span>استوديو التلوين<small>Coloring Studio</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="active" href="./">المجموعات</a>
+    </nav>
   </div>
+</header>
 
-  <div id="pg-chips" class="pg-chips"></div>
-  <div id="pg-grid" class="pg-grid"></div>
-  <div class="pg-foot" id="pg-stat"></div>
-</div>
+<main class="wrap">
+  <section class="hero">
+    <h1>لوّن رسوماتك مباشرة في المتصفح</h1>
+    <p>مجموعات رسومات SVG مجانية — اختر مجموعة، افتح رسمة، وابدأ التلوين بأدوات ذكية. بدون تسجيل وبدون تحميل.</p>
+    <form class="searchbox" role="search" onsubmit="return false">
+      <span class="ico">🔍</span>
+      <input id="search" type="search" placeholder="ابحث عن رسمة أو مجموعة..." aria-label="بحث">
+    </form>
+  </section>
+
+  <section id="groups-view" aria-live="polite"></section>
+  <section id="results-view" hidden aria-live="polite"></section>
+
+  <div id="stat" style="text-align:center;color:#64748b;font-size:12.5px;margin:8px 0 30px"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© استوديو التلوين الاحترافي — جميع الرسومات مجانية للاستخدام الشخصي.</span>
+    <span>يعمل بالكامل في متصفحك</span>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding:20px;color:#64748b">يحتاج هذا الموقع إلى تفعيل JavaScript لعرض الرسومات.</div>
+</noscript>
 
 <script src="assets/coloring-config.js"></script>
 <script src="assets/library.js"></script>
 <script src="assets/gallery.js"></script>
-
 </body>
 </html>
