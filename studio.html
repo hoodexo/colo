@@ -3,48 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>🎨 استوديو التلوين</title>
-  <link rel="icon" href="data:,">
+  <title>استوديو التلوين — لوّن أونلاين</title>
+  <meta name="description" content="لوّن رسومات SVG أونلاين مجاناً بأدوات ذكية (تعبئة، فرشاة ذكية، فرشاة حرة) ونزّل النتيجة PNG.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/sce-engine.css">
   <style>
-    /* أنماط شريط العلوي الخاص بصفحة الاستوديو */
-    html, body { margin: 0; padding: 0; background: #0f1420; }
-    #studio-topbar {
-      display: flex; align-items: center; gap: 12px;
-      padding: 8px 16px; background: #161d2c; color: #e6edf7;
-      border-bottom: 1px solid #2a3548;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0;height:100%;background:#ffffff;color:#0f172a;
+      font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+    #studio-topbar{
+      height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;
+      background:#ffffff;border-bottom:1px solid #e2e8f0;
     }
-    #studio-back {
-      color: #4f8cff; text-decoration: none; font-size: 13.5px; font-weight: 600;
-      background: #1e2738; border: 1px solid #2a3548; border-radius: 9px;
-      padding: 5px 12px; transition: .15s;
+    #studio-back{
+      color:#2563eb;text-decoration:none;font-size:13px;font-weight:700;
+      background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:6px 12px;transition:.15s;
     }
-    #studio-back:hover { background: #28344a; }
-    #studio-title { font-size: 15px; font-weight: 700; margin: 0; }
-    #sce-app {
-      height: calc(100vh - 90px);
-      max-height: none;
-      min-height: 480px;
-      border-radius: 0;
-      border: none;
-      border-top: 1px solid #2a3548;
+    #studio-back:hover{background:#dbeafe}
+    #studio-title{font-size:15px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;
+      text-overflow:ellipsis;max-width:60vw}
+
+    /* ===== تخصيص المحرك للثيم الفاتح (بدون تعديل منطقه) ===== */
+    #sce-app{
+      height:calc(100vh - 56px);
+      height:calc(100dvh - 56px);
+      max-height:none;min-height:480px;
+      border-radius:0;border:none;
+      --bg:#ffffff;--bg2:#f8fafc;--bg3:#eef2f7;--line:#dbe3ee;
+      --txt:#0f172a;--mut:#64748b;--acc:#2563eb;
+      --ok:#16a34a;--warn:#d97706;--err:#dc2626;
     }
+    #sce-app button:hover{background:#e2e8f0;border-color:#cbd5e1}
+    #sce-app .sce-workspace{background:#eef2f7}
+    #sce-toast{background:#ffffff;color:#0f172a;box-shadow:0 12px 30px rgba(15,23,42,.18)}
+    #sce-toast.warn{color:#b45309}
+    #sce-toast.err{color:#b91c1c}
+    #sce-toast.ok{color:#15803d}
+    #sce-tests{background:rgba(15,23,42,.5)}
+    #sce-app .sw{border:1px solid rgba(15,23,42,.15)}
+    #sce-drop{color:#64748b}
   </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════════════════
-     شريط علوي خاص بصفحة الاستوديو
-     ═══════════════════════════════════════════════════════════ -->
 <div id="studio-topbar">
   <a id="studio-back" href="index.html">← المعرض</a>
   <h1 id="studio-title">استوديو التلوين</h1>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════
-     ⚠️⚠️⚠️  محتوى المحرك — لا تحذف أي عنصر من هذا القسم  ⚠️⚠️⚠️
-     ═══════════════════════════════════════════════════════════ -->
+<!-- ═══════════════ محتوى المحرك (لا تحذف أي عنصر) ═══════════════ -->
 <div id="sce-app">
   <div class="sce-top">
     <div class="sce-brand">🎨 محرك التلوين الذكي<small>Professional Smart Coloring Engine</small></div>
@@ -206,13 +218,10 @@
   <input type="file" id="sce-file" accept="image/*,.svg" style="display:none">
   <input type="file" id="sce-proj" accept=".json,application/json" style="display:none">
 </div>
-<!-- ═══════════════════════════════════════════════════════════
-     نهاية محتوى المحرك
-     ═══════════════════════════════════════════════════════════ -->
+<!-- ═══════════════ نهاية محتوى المحرك ═══════════════ -->
 
 <script src="assets/coloring-config.js"></script>
 <script src="assets/sce-engine.js"></script>
 <script src="assets/studio-bridge.js"></script>
-
 </body>
 </html>
