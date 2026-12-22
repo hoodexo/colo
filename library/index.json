@@ -7,6 +7,7 @@
       "icon": "🧪",
       "color": "#43a047",
       "items": [
+        { "id": "star",   "title": "نجمة",   "file": "drawings/sample/ca.svg" },
         { "id": "star",   "title": "نجمة",   "file": "drawings/sample/star.svg" },
         { "id": "heart",  "title": "قلب",    "file": "drawings/sample/heart.svg" },
         { "id": "house",  "title": "منزل",   "file": "drawings/sample/house.svg" },
