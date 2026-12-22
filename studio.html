@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>استوديو التلوين — لوّن أونلاين</title>
-  <meta name="description" content="لوّن رسومات SVG أونلاين مجاناً بأدوات ذكية (تعبئة، فرشاة ذكية، فرشاة حرة) ونزّل النتيجة PNG.">
+  <meta name="format-detection" content="telephone=no">
+  <title>Coloring Studio — Color online</title>
+  <meta name="description" content="Color SVG drawings online for free with smart tools (fill, smart brush, free brush). Export as PNG.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/sce-engine.css">
   <style>
     *,*::before,*::after{box-sizing:border-box}
     html,body{margin:0;padding:0;height:100%;background:#ffffff;color:#0f172a;
-      font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+      font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif}
     #studio-topbar{
       height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;
       background:#ffffff;border-bottom:1px solid #e2e8f0;
@@ -23,12 +24,13 @@
     #studio-back{
       color:#2563eb;text-decoration:none;font-size:13px;font-weight:700;
       background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:6px 12px;transition:.15s;
+      white-space:nowrap;
     }
     #studio-back:hover{background:#dbeafe}
-    #studio-title{font-size:15px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;
-      text-overflow:ellipsis;max-width:60vw}
+    #studio-title{font-size:15px;font-weight:800;margin:0;white-space:nowrap;
+      overflow:hidden;text-overflow:ellipsis;max-width:60vw}
 
-    /* ===== تخصيص المحرك للثيم الفاتح (بدون تعديل منطقه) ===== */
+    /* Light theme tweaks for the engine */
     #sce-app{
       height:calc(100vh - 56px);
       height:calc(100dvh - 56px);
@@ -37,6 +39,8 @@
       --bg:#ffffff;--bg2:#f8fafc;--bg3:#eef2f7;--line:#dbe3ee;
       --txt:#0f172a;--mut:#64748b;--acc:#2563eb;
       --ok:#16a34a;--warn:#d97706;--err:#dc2626;
+      /* Force LTR (engine CSS ships as RTL) */
+      direction:ltr;
     }
     #sce-app button:hover{background:#e2e8f0;border-color:#cbd5e1}
     #sce-app .sce-workspace{background:#eef2f7}
@@ -47,46 +51,57 @@
     #sce-tests{background:rgba(15,23,42,.5)}
     #sce-app .sw{border:1px solid rgba(15,23,42,.15)}
     #sce-drop{color:#64748b}
+
+    /* Mobile: engine's panel slides from left in RTL — flip it for LTR */
+    @media (max-width:860px){
+      #sce-app .sce-panel{
+        left:auto;right:0;
+        border-inline-start:none;
+        border-inline-end:1px solid var(--line);
+        transform:translateX(102%);
+      }
+      #sce-app.panel-open .sce-panel{transform:translateX(0)}
+    }
   </style>
 </head>
 <body>
 
 <div id="studio-topbar">
-  <a id="studio-back" href="index.html">← المعرض</a>
-  <h1 id="studio-title">استوديو التلوين</h1>
+  <a id="studio-back" href="index.html">← Gallery</a>
+  <h1 id="studio-title">Coloring Studio</h1>
 </div>
 
-<!-- ═══════════════ محتوى المحرك (لا تحذف أي عنصر) ═══════════════ -->
+<!-- ══════════ Engine DOM — do not remove any element ══════════ -->
 <div id="sce-app">
   <div class="sce-top">
-    <div class="sce-brand">🎨 محرك التلوين الذكي<small>Professional Smart Coloring Engine</small></div>
-    <button id="btnUpload">📁 رفع صورة</button>
-    <button id="btnSample">🖼️ تجريبي</button>
-    <button id="btnUndo" disabled>↶ تراجع</button>
-    <button id="btnRedo" disabled>↷ إعادة</button>
+    <div class="sce-brand">🎨 Smart Coloring Engine<small>Professional Coloring Studio</small></div>
+    <button id="btnUpload">📁 Upload</button>
+    <button id="btnSample">🖼️ Sample</button>
+    <button id="btnUndo" disabled>↶ Undo</button>
+    <button id="btnRedo" disabled>↷ Redo</button>
     <button id="btnPng">⬇ PNG</button>
     <button id="btnSvg">⬇ SVG</button>
-    <button id="btnSave">💾 حفظ</button>
-    <button id="btnOpen">📂 فتح</button>
-    <button id="btnTests">🧪 اختبارات</button>
+    <button id="btnSave">💾 Save</button>
+    <button id="btnOpen">📂 Open</button>
+    <button id="btnTests">🧪 Tests</button>
     <button id="btnPanel" style="display:none">⚙️</button>
   </div>
 
   <div class="sce-main">
     <div class="sce-tools">
-      <button class="tool active" data-tool="fill" title="تعبئة ذكية"><span class="ic">🪣</span>تعبئة</button>
-      <button class="tool" data-tool="smartbrush" title="فرشاة مقيدة بالحدود"><span class="ic">🖌️</span>ذكية</button>
-      <button class="tool" data-tool="brush" title="فرشاة حرة"><span class="ic">✏️</span>حرة</button>
-      <button class="tool" data-tool="eraser" title="ممحاة"><span class="ic">🧽</span>ممحاة</button>
-      <button class="tool" data-tool="picker" title="قطارة الألوان"><span class="ic">💧</span>قطارة</button>
-      <button class="tool" data-tool="select" title="تحديد منطقة"><span class="ic">🔲</span>تحديد</button>
-      <button class="tool" data-tool="pan" title="تحريك مساحة العمل"><span class="ic">✋</span>تحريك</button>
+      <button class="tool active" data-tool="fill" title="Smart fill"><span class="ic">🪣</span>Fill</button>
+      <button class="tool" data-tool="smartbrush" title="Brush clipped to lines"><span class="ic">🖌️</span>Smart</button>
+      <button class="tool" data-tool="brush" title="Free brush"><span class="ic">✏️</span>Brush</button>
+      <button class="tool" data-tool="eraser" title="Eraser"><span class="ic">🧽</span>Erase</button>
+      <button class="tool" data-tool="picker" title="Eyedropper"><span class="ic">💧</span>Pick</button>
+      <button class="tool" data-tool="select" title="Select region"><span class="ic">🔲</span>Select</button>
+      <button class="tool" data-tool="pan" title="Pan workspace"><span class="ic">✋</span>Pan</button>
       <hr>
-      <button id="zoomIn" title="تكبير">➕</button>
-      <button id="zoomOut" title="تصغير">➖</button>
-      <button id="fitBtn" title="ملاءمة الشاشة">⛶</button>
-      <button id="rotCW" title="تدوير 90°">↻</button>
-      <button id="flipH" title="قلب أفقي">⇄</button>
+      <button id="zoomIn" title="Zoom in">➕</button>
+      <button id="zoomOut" title="Zoom out">➖</button>
+      <button id="fitBtn" title="Fit to screen">⛶</button>
+      <button id="rotCW" title="Rotate 90°">↻</button>
+      <button id="flipH" title="Flip horizontally">⇄</button>
     </div>
 
     <div class="sce-workspace" id="sce-workspace">
@@ -99,39 +114,39 @@
       </div>
       <div id="sce-drop">
         <div class="big">🖼️</div>
-        <div>ارفع صورة تلوين (SVG / PNG / JPG / WebP)<br>أو اسحبها وأفلتها هنا</div>
+        <div>Upload a coloring image (SVG / PNG / JPG / WebP)<br>or drag &amp; drop it here</div>
       </div>
       <div id="sce-toast"></div>
     </div>
 
     <div class="sce-panel" id="sce-panel">
       <section>
-        <h4>لوحة الألوان</h4>
+        <h4>Color palette</h4>
         <div class="row">
-          <input type="color" id="c1" value="#e53935" title="اللون الأساسي">
-          <input type="color" id="c2" value="#1e88e5" title="اللون الثاني (للتدرج)">
+          <input type="color" id="c1" value="#e53935" title="Primary color">
+          <input type="color" id="c2" value="#1e88e5" title="Secondary color (for gradients)">
           <input type="text" id="hex1" value="#e53935" class="grow" maxlength="7">
         </div>
         <div class="row">
-          <label>الشفافية</label>
+          <label>Opacity</label>
           <input type="range" id="alphaR" class="grow" min="0" max="100" value="100">
           <span class="val" id="alphaV">100%</span>
         </div>
         <div class="row">
-          <label>النمط</label>
+          <label>Style</label>
           <select id="colorMode" class="grow">
-            <option value="solid">لون صلب</option>
-            <option value="linear">تدرج خطي</option>
-            <option value="radial">تدرج شعاعي</option>
-            <option value="pattern">نقش</option>
+            <option value="solid">Solid</option>
+            <option value="linear">Linear gradient</option>
+            <option value="radial">Radial gradient</option>
+            <option value="pattern">Pattern</option>
           </select>
         </div>
         <div class="row">
-          <label>النقش</label>
+          <label>Pattern</label>
           <select id="patternSel" class="grow">
-            <option value="dots">نقاط</option>
-            <option value="stripes">خطوط</option>
-            <option value="grid">شبكة</option>
+            <option value="dots">Dots</option>
+            <option value="stripes">Stripes</option>
+            <option value="grid">Grid</option>
           </select>
         </div>
         <div class="swatches" id="palette"></div>
@@ -139,88 +154,93 @@
       </section>
 
       <section>
-        <h4>الفرشاة</h4>
+        <h4>Brush</h4>
         <div class="row">
-          <label>الحجم</label>
+          <label>Size</label>
           <input type="range" id="brushSize" class="grow" min="1" max="240" value="28">
           <span class="val" id="brushSizeV">28</span>
         </div>
         <div class="row">
-          <label>الصلابة</label>
+          <label>Hardness</label>
           <input type="range" id="hardness" class="grow" min="0" max="100" value="75">
           <span class="val" id="hardnessV">75%</span>
         </div>
         <div class="row">
-          <button id="clearBrushLayer" style="flex:1">🧹 مسح طبقة الفرشاة</button>
+          <button id="clearBrushLayer" style="flex:1">🧹 Clear brush layer</button>
         </div>
       </section>
 
       <section>
-        <h4>تحليل الصورة</h4>
+        <h4>Image analysis</h4>
         <div class="row">
-          <label>حساسية الخطوط</label>
+          <label>Edge sensitivity</label>
           <input type="range" id="edgeT" class="grow" min="40" max="220" value="128">
           <span class="val" id="edgeTV">128</span>
         </div>
         <div class="row">
-          <label>توسيع الحدود</label>
+          <label>Edge grow</label>
           <input type="range" id="edgeG" class="grow" min="0" max="3" value="1">
           <span class="val" id="edgeGV">1</span>
         </div>
         <div class="row">
-          <label>أصغر منطقة</label>
+          <label>Min area</label>
           <input type="range" id="minA" class="grow" min="1" max="200" value="8">
           <span class="val" id="minAV">8</span>
         </div>
         <div class="row">
-          <label>نمط التعبئة</label>
+          <label>Fill mode</label>
           <select id="fillMode" class="grow">
-            <option value="region">تعبئة المناطق الذكية</option>
-            <option value="tolerance">تعبئة بالتفاوت (Flood Fill)</option>
+            <option value="region">Smart region fill</option>
+            <option value="tolerance">Flood fill (tolerance)</option>
           </select>
         </div>
         <div class="row">
-          <label>التفاوت</label>
+          <label>Tolerance</label>
           <input type="range" id="tolR" class="grow" min="0" max="120" value="32">
           <span class="val" id="tolV">32</span>
         </div>
-        <div class="row"><button id="reanalyze" style="flex:1">🔄 إعادة التحليل</button></div>
+        <div class="row"><button id="reanalyze" style="flex:1">🔄 Re-analyze</button></div>
       </section>
 
       <section>
-        <h4>المنطقة المحددة</h4>
-        <div class="row"><button id="btnClearRegion" style="flex:1">🧽 مسح لون المنطقة</button></div>
-        <div class="row"><button id="btnClearAll" style="flex:1">💣 مسح كل التلوين</button></div>
+        <h4>Selected region</h4>
+        <div class="row"><button id="btnClearRegion" style="flex:1">🧽 Clear region color</button></div>
+        <div class="row"><button id="btnClearAll" style="flex:1">💣 Clear all coloring</button></div>
       </section>
 
       <section>
-        <h4>الطبقات</h4>
-        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyBg" checked> الخلفية</label></div>
-        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyFill" checked> ألوان التعبئة</label></div>
-        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyBrush" checked> الفرشاة</label></div>
-        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyOut" checked> الخطوط الأصلية</label></div>
-        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyOrig"> الصورة الأصلية</label></div>
+        <h4>Layers</h4>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyBg" checked> Background</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyFill" checked> Fill colors</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyBrush" checked> Brush</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyOut" checked> Original outlines</label></div>
+        <div class="row"><label style="min-width:0;flex:1"><input type="checkbox" id="lyOrig"> Original image</label></div>
       </section>
+
+      <!-- Ad: studio panel (desktop only) -->
+      <div data-ad-slot="studio-panel"></div>
     </div>
   </div>
 
   <div class="sce-status">
-    <span>الأداة: <b id="stTool">تعبئة</b></span>
-    <span>المناطق: <b id="stRegions">0</b></span>
-    <span>المناطق المفتوحة: <b id="stOpen">0</b></span>
-    <span>التكبير: <b id="stZoom">100%</b></span>
-    <span>الحجم: <b id="stSize">—</b></span>
-    <span style="margin-inline-start:auto" id="stMsg"></span>
+    <span>Tool: <b id="stTool">Fill</b></span>
+    <span>Regions: <b id="stRegions">0</b></span>
+    <span>Open: <b id="stOpen">0</b></span>
+    <span>Zoom: <b id="stZoom">100%</b></span>
+    <span>Size: <b id="stSize">—</b></span>
+    <span style="margin-left:auto" id="stMsg"></span>
   </div>
 
-  <div id="sce-tests"><div class="sce-tests-box"><h3>🧪 نتائج الاختبارات الآلية</h3><div id="sce-test-list"></div><button id="sce-test-close" style="margin-top:12px;width:100%">إغلاق</button></div></div>
+  <div id="sce-tests"><div class="sce-tests-box"><h3>🧪 Automated test results</h3><div id="sce-test-list"></div><button id="sce-test-close" style="margin-top:12px;width:100%">Close</button></div></div>
 
   <input type="file" id="sce-file" accept="image/*,.svg" style="display:none">
   <input type="file" id="sce-proj" accept=".json,application/json" style="display:none">
 </div>
-<!-- ═══════════════ نهاية محتوى المحرك ═══════════════ -->
+<!-- ══════════ End engine DOM ══════════ -->
 
 <script src="assets/coloring-config.js"></script>
+<script src="assets/ads.js"></script>
+<script src="assets/sce-i18n.js"></script>
 <script src="assets/sce-engine.js"></script>
 <script src="assets/studio-bridge.js"></script>
 </body>
