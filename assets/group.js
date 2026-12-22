@@ -1,4 +1,4 @@
-/* صفحة المجموعة — تعرض رسومات مجموعة واحدة فقط */
+/* Collection page — shows drawings of one group + in-grid ads */
 (function () {
   'use strict';
 
@@ -17,22 +17,19 @@
 
   const state = { group: null, items: [], query: '', sort: 'default', loading: true, error: null };
 
-  function baseUrl() {
-    return location.origin + location.pathname.replace(/group\.html$/, '');
-  }
+  function baseUrl() { return location.origin + location.pathname.replace(/group\.html$/, ''); }
 
   async function init() {
     if (!window.ColoringLibrary) {
-      state.error = 'وحدة المكتبة لم تُحمّل.';
+      state.error = 'Library module failed to load.';
       state.loading = false; render(); return;
     }
     try {
       const lib = new window.ColoringLibrary({ libraryUrl: CONFIG.libraryUrl || 'library/index.json' });
       await lib.load();
       const g = lib.getGroup(gid);
-      if (!g) {
-        state.error = 'هذه المجموعة غير موجودة أو تمت إزالتها.';
-      } else {
+      if (!g) state.error = 'This collection does not exist or was removed.';
+      else {
         state.group = g;
         state.items = lib.getItemsByGroup(gid).map(it => ({
           id: it.id, title: it.title || it.id, file: it.file,
@@ -50,11 +47,12 @@
 
   function updateMeta(g) {
     const base = baseUrl();
-    const name = g.name || 'المجموعة';
-    const desc = 'مجموعة ' + name + ': ' + state.items.length +
-      ' رسمة تلوين SVG جاهزة للتلوين أونلاين مجاناً. اختر رسمة وابدأ التلوين في متصفحك ثم نزّلها بصيغة PNG.';
+    const name = g.name || 'Collection';
+    const n = state.items.length;
+    const desc = 'Collection: ' + name + ' — ' + n + ' free SVG coloring page' + (n === 1 ? '' : 's') +
+      '. Pick a drawing and start coloring in your browser. Export as PNG.';
 
-    document.title = name + ' | استوديو التلوين الاحترافي';
+    document.title = name + ' — Coloring Pages | Coloring Studio';
 
     const setMeta = (sel, attr, val) => {
       const el = document.querySelector(sel);
@@ -69,47 +67,33 @@
 
     try {
       const crumb = document.getElementById('crumbs');
-      if (crumb) {
-        crumb.innerHTML = '<a href="./">الرئيسية</a><span aria-hidden="true">/</span><span>' +
-          esc(name) + '</span>';
-      }
+      if (crumb) crumb.innerHTML = '<a href="./">Home</a><span aria-hidden="true">/</span><span>' + esc(name) + '</span>';
       const ld = document.getElementById('crumb-jsonld');
-      if (ld) {
-        ld.textContent = JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: base },
-            { '@type': 'ListItem', position: 2, name: name, item: base + 'group.html?g=' + encodeURIComponent(g.id) }
-          ]
-        });
-      }
+      if (ld) ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+          { '@type': 'ListItem', position: 2, name: name, item: base + 'group.html?g=' + encodeURIComponent(g.id) }
+        ]
+      });
     } catch (_) {}
 
     try {
       let s = document.getElementById('group-jsonld');
       if (!s) {
         s = document.createElement('script');
-        s.type = 'application/ld+json';
-        s.id = 'group-jsonld';
+        s.type = 'application/ld+json'; s.id = 'group-jsonld';
         document.head.appendChild(s);
       }
       const listUrl = base + 'group.html?g=' + encodeURIComponent(g.id);
       s.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: name + ' — رسومات تلوين',
-        description: desc,
-        url: listUrl,
-        inLanguage: 'ar',
-        isPartOf: { '@type': 'WebSite', name: 'استوديو التلوين الاحترافي', url: base },
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        name: name + ' — Coloring Pages', description: desc, url: listUrl, inLanguage: 'en',
+        isPartOf: { '@type': 'WebSite', name: 'Coloring Studio', url: base },
         mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: state.items.length,
+          '@type': 'ItemList', numberOfItems: state.items.length,
           itemListElement: state.items.slice(0, 100).map((it, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            name: it.title,
+            '@type': 'ListItem', position: i + 1, name: it.title,
             url: base + STUDIO + '?file=' + encodeURI(it.file) + '&g=' + encodeURIComponent(g.id)
           }))
         }
@@ -124,10 +108,10 @@
       '&g=' + encodeURIComponent(g.id);
     return '<article class="drawing-card">' +
       '<div class="drawing-thumb"><img loading="lazy" decoding="async" alt="' +
-        esc(it.title) + ' — رسمة تلوين" src="' + esc(it.thumb) + '"></div>' +
+        esc(it.title) + ' — coloring page" src="' + esc(it.thumb) + '"></div>' +
       '<div class="drawing-body">' +
         '<div class="drawing-title">' + esc(it.title) + '</div>' +
-        '<a class="btn" href="' + studioUrl + '">🎨 ابدأ التلوين</a>' +
+        '<a class="btn" href="' + studioUrl + '">🎨 Start coloring</a>' +
       '</div></article>';
   }
 
@@ -139,7 +123,7 @@
 
     if (state.loading) {
       head.innerHTML = '';
-      grid.innerHTML = '<div class="empty">⏳ جاري تحميل المجموعة...</div>';
+      grid.innerHTML = '<div class="empty">⏳ Loading collection...</div>';
       if (toolbar) toolbar.style.display = 'none';
       return;
     }
@@ -147,25 +131,26 @@
       head.innerHTML = '';
       if (toolbar) toolbar.style.display = 'none';
       grid.innerHTML = '<div class="empty">⚠️ ' + esc(state.error) +
-        '<br><a href="./">← العودة إلى المجموعات</a></div>';
+        '<br><a href="./">← Back to collections</a></div>';
       return;
     }
 
     const g = state.group;
     const c = g.color || '#2563eb';
     const styleVars = '--c:' + esc(c) + ';--c-soft:' + rgba(c, 0.14) + ';--c-border:' + rgba(c, 0.3);
+    const n = state.items.length;
 
     head.innerHTML =
       '<div class="page-head" style="' + styleVars + '">' +
         '<div class="icon" aria-hidden="true">' + esc(g.icon || '🎨') + '</div>' +
         '<div>' +
           '<h1>' + esc(g.name) + '</h1>' +
-          '<div class="sub">' + state.items.length + ' رسمة تلوين جاهزة</div>' +
+          '<div class="sub">' + n + ' coloring page' + (n === 1 ? '' : 's') + ' ready</div>' +
         '</div>' +
       '</div>' +
       '<p style="color:var(--ui-muted);font-size:13.5px;margin:6px 0 14px;max-width:760px">' +
-        'اختر أي رسمة من مجموعة ' + esc(g.name) +
-        ' واضغط «ابدأ التلوين» لتفتحها في الاستوديو. يمكنك التعبئة الذكية، والرسم بالفرشاة الذكية داخل الحدود، ثم تنزيل النتيجة بصيغة PNG.' +
+        'Pick any drawing from the ' + esc(g.name) + ' collection and press “Start coloring” to open it in the studio. ' +
+        'Use smart fill, smart brush (clipped to lines), and export as PNG.' +
       '</p>';
 
     if (toolbar) toolbar.style.display = '';
@@ -175,13 +160,11 @@
       const q = state.query.toLowerCase();
       list = list.filter(it => it.title.toLowerCase().includes(q));
     }
-    if (state.sort === 'title') {
-      list.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
-    }
+    if (state.sort === 'title') list.sort((a, b) => a.title.localeCompare(b.title, 'en'));
 
     if (!list.length) {
       grid.innerHTML = '<div class="empty">' +
-        (state.items.length ? 'لا توجد رسومات مطابقة لبحثك.' : 'هذه المجموعة فارغة حالياً.') +
+        (state.items.length ? 'No drawings match your search.' : 'This collection is empty for now.') +
         '</div>';
       return;
     }
@@ -189,6 +172,11 @@
     let html = '';
     list.forEach(it => { html += drawingCard(it, g); });
     grid.innerHTML = html;
+
+    /* Inject in-grid ads after every N cards */
+    if (window.AdsManager && window.AdsManager.insertInGrid) {
+      window.AdsManager.insertInGrid(grid, 'group-in-grid');
+    }
   }
 
   let bound = false;
