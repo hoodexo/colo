@@ -3,7 +3,7 @@
   "groups": [
     {
       "id": "sample",
-      "name": "المجموعة التجريبية",
+      "name": "test",
       "icon": "🧪",
       "color": "#43a047",
       "items": [
